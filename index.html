@@ -159,7 +159,16 @@ $("result").innerHTML=`<span class="eyebrow">HASIL PEMETAAN KREATOR</span><h1>In
 $("result").classList.remove("hidden");$("quiz").classList.add("hidden");
 $("copyResult").onclick=async()=>{const text=toText(a);try{await navigator.clipboard.writeText(text);alert("Hasil berhasil disalin!");}catch(e){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();alert("Hasil berhasil disalin!");}};
 $("printBtn").onclick=()=>window.print();
-$("waFollowup").onclick=()=>{let phone=prompt("Masukkan nomor WhatsApp tujuan (contoh: 628123456789). Nomor ini hanya digunakan untuk membuka WhatsApp.");if(!phone)return;phone=phone.replace(/\D/g,"");if(phone.startsWith("0"))phone="62"+phone.slice(1);if(!phone.startsWith("62")){alert("Gunakan nomor dengan kode negara Indonesia, misalnya 628...");return;}const msg="Halo, aku sudah mengisi What You Need to Grow dan ingin minta sesi lanjutan untuk membahas hasil pemetaan kreatorku.";window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");};
+$("waFollowup").onclick=()=>{const phone="6285640226565";const msg=`Halo, aku baru selesai mengisi What You Need to Grow dan ingin minta sesi lanjutan untuk membahas hasil pemetaan kreatorku.
+
+Nama: ${answers.name||"(belum diisi)"}
+Tujuan: ${(a.goals.join(", ")||"belum diisi")}
+Skill/minat: ${(a.skills.join(", ")||"belum diisi")}
+Topik: ${a.topicAnchor||"belum ditentukan"}
+Audience: ${a.audience||"belum ditentukan"}
+Tantangan: ${(a.blocks.join(", ")||"belum diisi")}
+
+Aku ingin tahu langkah berikutnya yang paling cocok untukku.`;window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank" );};
 $("restart").onclick=reset;
 }
 function toText(a){return `WHAT YOU NEED TO GROW — HASIL PEMETAAN\n${answers.name||""}\n\nCREATOR PROFILE\nKondisi: ${answers.stage||"-"}\nPlatform: ${(answers.platform||[]).join(", ")||"-"}\nWaktu: ${answers.time||"-"}\nGoal: ${(answers.goal||[]).join(", ")||"-"}\nTarget income: ${answers.income||"-"}\n\nSKILL MAPPING\nKategori: ${a.cats.join(", ")||"-"}\nSkill: ${a.skills.join(", ")||"-"}\nPengalaman: ${a.exp||"-"}\nOrang sering bertanya: ${a.proof||"-"}\n\nCONTENT OPPORTUNITY\nTopik: ${a.topicAnchor}\nAudience: ${a.audience}\nPilar:${a.pillars.map((p,i)=>"\\n"+(i+1)+". "+p).join("")}\n\nMONETIZATION JOURNEY\n${a.monetization.map(([t,p])=>t+"\\n"+p).join("\\n\\n")}\n\nCONTENT STRATEGY\nFormat: ${a.formats.join(", ")||"-"}\nResources: ${a.resources.join(", ")||"-"}\nFokus:\n${a.strategy.map(x=>"- "+x).join("\\n")}\n\n7-DAY ACTION PLAN\n${a.days.map(([d,t])=>d+": "+t).join("\\n")}\n\nCatatan: rekomendasi ini adalah eksperimen awal, bukan jaminan viral atau pendapatan.`}
