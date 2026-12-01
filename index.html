@@ -118,15 +118,26 @@ if(blocks.some(x=>/monetisasi/i.test(x)))strategy.push("Hubungkan konten dengan 
 
 const mainGoal=goals[0]||"Masih eksplorasi";
 const scheduleHours=answers.time||"belum ditentukan";
+const anchor=topicAnchor||skills[0]||cats[0]||"minat yang ingin kamu eksplor";
+const audFocus=audience||"orang yang tertarik dengan topik ini";
+const chosenFormat=formats[0]||"format konten paling nyaman";
+const timeFocus=scheduleHours;
+const isBeginner=/baru|belum|pemula|mulai/i.test(answers.stage||"");
 const days=[
-["Hari 1","Pilih satu masalah audience yang dekat dengan skill atau pengalamanmu. Tulis alasan kamu memahami masalah ini."],
-["Hari 2","Buat bank 8–10 ide dari tutorial, cerita, kesalahan, FAQ, rekomendasi, dan proses. Pilih 2 ide paling ringan."],
-["Hari 3",`Buat draft konten pertama dengan format ${formats[0]||"yang paling ringan"}: hook, satu poin utama, contoh, dan CTA sederhana.`],
-["Hari 4","Produksi dan posting konten pertama. Kalau belum siap publikasi, selesaikan draft dan minta feedback dari satu orang target."],
-["Hari 5","Amati respons: komentar, pertanyaan, saves, shares, atau DM. Catat kata-kata audience, jangan buru-buru menyimpulkan dari views."],
-["Hari 6","Buat konten kedua dari FAQ, keberatan, atau pengalaman yang belum dibahas di konten pertama."],
-["Hari 7",`Evaluasi: mana yang paling mudah dibuat, paling kamu kuasai, dan paling relevan? Pilih 1 tema untuk diuji lagi minggu depan.`]
+["Hari 1",`Tentukan satu subtopik dari ${anchor} yang ingin kamu bahas. Tuliskan siapa yang ingin kamu bantu (${audFocus}) dan satu masalah spesifik mereka. ${exp?"Gunakan pengalamanmu: "+exp:"Ambil dari pengalaman, hal yang sedang kamu pelajari, atau pertanyaan yang pernah muncul."}`],
+["Hari 2",`Kumpulkan 5 ide konten yang benar-benar berkaitan dengan ${anchor} dan masalah ${audFocus}. Variasikan: tips praktis, pengalaman, kesalahan umum, pertanyaan, dan rekomendasi. Pilih satu ide paling mudah dikerjakan.`],
+["Hari 3",`Susun draft konten dari ide pilihan. Gunakan format ${chosenFormat}. Isi dengan pembuka yang menyebut masalah, satu pesan inti tentang ${anchor}, contoh yang konkret, lalu CTA ringan.`],
+["Hari 4",`Produksi konten pertama sesuai draft dan resource yang tersedia (${resources.join(", ")||"alat yang kamu punya sekarang"}). Sesuaikan dengan waktu produksi: ${timeFocus}. Jika belum siap posting, selesaikan draft dan minta feedback.`],
+["Hari 5",`Publikasikan konten pertama jika siap, lalu amati respons yang relevan: komentar, pertanyaan, save, share, atau DM. Catat respons yang berkaitan dengan ${anchor}; jangan jadikan views satu-satunya ukuran.`],
+["Hari 6",`Buat konten kedua dari hal yang belum terjawab pada konten pertama—FAQ, contoh lain, kesalahan yang sering terjadi, atau pengalaman pribadi terkait ${anchor}. Gunakan format ${formats[1]||chosenFormat} bila tersedia, atau tetap gunakan format yang paling nyaman.`],
+["Hari 7",`Review dua ide/konten yang kamu kerjakan: mana yang paling realistis dengan waktu ${timeFocus}, paling nyaman dibuat, dan paling berguna untuk ${audFocus}? Pilih satu angle untuk dilanjutkan minggu depan. Target monetisasi kamu: ${mainGoal}; catat satu langkah kecil yang relevan, tanpa memaksakan jualan sebelum ada kebutuhan yang jelas.`]
 ];
+// Tailor the first-week workload to reported blockers and creator stage.
+if(blocks.some(x=>/Minder|Takut dinilai|Berani/i.test(x))) days[3][1]+=" Kamu boleh mulai dengan voice over, carousel, atau rekaman tangan—tidak perlu tampil wajah.";
+if(blocks.some(x=>/Overthinking|Nggak tahu/i.test(x))) days[2][1]+=" Batasi pengerjaan draft maksimal 30 menit agar tidak terjebak menyempurnakan.";
+if(blocks.some(x=>/konsisten|waktu terbatas/i.test(x))) days[1][1]+=" Jangan menambah ide terlalu banyak; pilih 3 ide saja jika waktumu sempit.";
+if(isBeginner) days[4][1]=days[4][1].replace("Publikasikan konten pertama jika siap", "Unggah konten pertama jika kamu siap, atau minta feedback pribadi dulu jika masih tahap belajar");
+
 return {skills,cats,skillText,topicAnchor,audience,goals,monetization,pillars,strategy,scheduleHours,mainGoal,days,formats,resources,blocks,exp,proof,topics};
 }
 function makeResult(){const a=buildAnalysis(),name=answers.name?`, ${esc(answers.name)}`:"",skills=a.skills,goal=a.goals.join(", ")||"Belum ditentukan";
