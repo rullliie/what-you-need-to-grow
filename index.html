@@ -22,9 +22,9 @@
 </style>
 </head>
 <body><main class="shell">
-<section class="intro" id="welcome"><span class="eyebrow">UNTUK KREATOR YANG MASIH BINGUNG</span><h1>What You Need to Grow</h1>
-<p>Masih bingung mau mulai dari mana, mau bahas apa, atau gimana caranya dapat uang dari konten? Jawab beberapa pertanyaan singkat. Kita petakan modal yang sudah kamu punya, peluang konten, jalur cuan yang realistis, dan 7 hari pertamamu.</p>
-<p class="note">Nggak ada jawaban yang salah. Ini bukan tes kepribadian dan bukan janji viral. Rekomendasi dibuat dari jawabanmu sendiri.</p><button class="primary" id="startBtn">Mulai</button><div><button class="text-button" id="resetWelcome">Mulai ulang</button></div></section>
+<section class="intro" id="welcome"><span class="eyebrow">UNTUK KAMU YANG PENGIN MULAI NGONTEN</span><h1>What You Need to Grow</h1>
+<p>Mau jadi konten kreator, tapi masih bingung mulai dari mana dan mau bahas apa? Atau sebenarnya sudah bikin konten, tapi belum tahu harus dibawa ke mana?</p>
+<p>Yuk kita kenalan dulu.. aku mau tahu kamu suka apa, bisa apa, dan pengin dapat apa dari ngonten.</p><button class="primary" id="startBtn">Mulai</button><div><button class="text-button" id="resetWelcome">Mulai ulang</button></div></section>
 <section id="quiz" class="hidden"><div class="progress-label"><span id="stepLabel">Bagian 1 dari 5</span><span id="stepPercent">20%</span></div><div class="progress" aria-label="Progress"><span></span><span></span><span></span><span></span><span></span></div><div class="panel"><div id="stepContent"></div><div class="error" id="error" role="alert"></div><div class="nav"><button class="ghost" id="backBtn">Kembali</button><button class="primary" id="nextBtn">Lanjut</button></div></div></section>
 <section class="panel result hidden" id="result"></section></main>
 <script>
@@ -63,7 +63,7 @@ const steps=[
 {id:"audience",label:"Siapa yang ingin kamu bantu, temani, atau ajak ngobrol?",type:"text",required:true,placeholder:"Contoh: pemilik UMKM pemula, ibu bekerja, mahasiswa, orang yang baru belajar desain"},
 {id:"topic",label:"Topik yang ingin kamu bahas (kalau sudah ada)",type:"text",placeholder:"Tulis topik, bidang, atau beberapa ide. Boleh kosong kalau masih eksplorasi."}
 ]},
-{title:"Bagian mana yang paling sering bikin kamu stuck?",sub:"Pilih yang paling terasa. Ini membantu menentukan strategi yang realistis.",fields:[
+{title:"Bagian mana yang paling sering bikin kamu stuck?",sub:"Kalau lagi ngonten, biasanya kamu sering merasa mentok di bagian apa?",fields:[
 {id:"blockers",label:"Hal apa yang paling sering bikin kamu stuck?",type:"many",required:true,options:["Minder","Overthinking","Takut dinilai orang","Nggak tahu mulai dari mana","Ide cepat habis","Sulit konsisten / waktu terbatas","Engagement rendah","Bingung target audience","Belum tahu cara monetisasi","Skill teknis belum cukup","Nggak yakin punya sesuatu untuk dibagi"]},
 {id:"need",label:"Hal yang paling kamu butuhkan saat ini",type:"many",max:2,options:["Ide dan topik konten","Berani mulai posting","Strategi konten yang terarah","Belajar teknis bikin konten","Memahami audience","Meningkatkan engagement","Mencari cara monetisasi"]}
 ]},
@@ -162,16 +162,16 @@ $("result").innerHTML=`<span class="eyebrow">HASIL PEMETAAN KREATOR</span><h1>In
 $("result").classList.remove("hidden");$("quiz").classList.add("hidden");
 $("copyResult").onclick=async()=>{const text=toText(a);try{await navigator.clipboard.writeText(text);alert("Hasil berhasil disalin!");}catch(e){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();alert("Hasil berhasil disalin!");}};
 $("printBtn").onclick=()=>window.print();
-$("waFollowup").onclick=()=>{const phone="6285640226565";const msg=`Halo, aku baru selesai mengisi What You Need to Grow dan ingin minta sesi lanjutan untuk membahas hasil pemetaan kreatorku.
+$("waFollowup").onclick=()=>{const phone="6285640226565";const msg=`Halo, aku baru selesai mengisi What You Need to Grow. Ini hasilnya:
 
-Nama: ${answers.name||"(belum diisi)"}
-Tujuan: ${(a.goals.join(", ")||"belum diisi")}
-Skill/minat: ${(a.skills.join(", ")||"belum diisi")}
-Topik: ${a.topicAnchor||"belum ditentukan"}
-Audience: ${a.audience||"belum ditentukan"}
-Tantangan: ${(a.blocks.join(", ")||"belum diisi")}
+Nama: ${answers.name||""}
+Tujuan: ${(a.goals.join(", ")||"")}
+Skill/minat: ${(a.skills.join(", ")||"")}
+Topik: ${a.topicAnchor||""}
+Audience: ${a.audience||""}
+Tantangan: ${(a.blocks.join(", ")||"")}
 
-Aku ingin tahu langkah berikutnya yang paling cocok untukku.`;window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank" );};
+Mau minta sesi lanjutan untuk membahas hasil pemetaan akunku.`;window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank" );};
 $("restart").onclick=reset;
 }
 function toText(a){return `WHAT YOU NEED TO GROW — HASIL PEMETAAN\n${answers.name||""}\n\nCREATOR PROFILE\nKondisi: ${answers.stage||"-"}\nPlatform: ${(answers.platform||[]).join(", ")||"-"}\nWaktu: ${answers.time||"-"}\nGoal: ${(answers.goal||[]).join(", ")||"-"}\nTarget income: ${answers.income||"-"}\n\nSKILL MAPPING\nKategori: ${a.cats.join(", ")||"-"}\nSkill: ${a.skills.join(", ")||"-"}\nPengalaman: ${a.exp||"-"}\nOrang sering bertanya: ${a.proof||"-"}\n\nCONTENT OPPORTUNITY\nTopik: ${a.topicAnchor}\nAudience: ${a.audience}\nPilar:${a.pillars.map((p,i)=>"\\n"+(i+1)+". "+p).join("")}\n\nMONETIZATION JOURNEY\n${a.monetization.map(([t,p])=>t+"\\n"+p).join("\\n\\n")}\n\nCONTENT STRATEGY\nFormat: ${a.formats.join(", ")||"-"}\nResources: ${a.resources.join(", ")||"-"}\nFokus:\n${a.strategy.map(x=>"- "+x).join("\\n")}\n\n7-DAY ACTION PLAN\n${a.days.map(([d,t])=>d+": "+t).join("\\n")}\n\nCatatan: rekomendasi ini adalah eksperimen awal, bukan jaminan viral atau pendapatan.`}
